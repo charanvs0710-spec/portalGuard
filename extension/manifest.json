@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "PortalGuard — Privacy-First Security Agent",
+  "version": "0.1.0",
+  "description": "Verify official websites, inspect lookalike URLs, classify visible form risks without reading sensitive values, and summarize verified evidence in a side panel.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:4100/*",
+    "http://localhost:4100/*"
+  ],
+  "action": {
+    "default_title": "Open PortalGuard Security Side Panel"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'none';"
+  }
+}
